@@ -3,159 +3,654 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MohStudio — Инди-игры</title>
+  <title>MohGames - Инди-студия игр</title>
+  <meta name="description" content="Инди-студия MohGames. Мобильные и браузерные игры: Бои роботов, Сортировка урожая, Маг против тьмы, THREAD.EXE.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <style>
     :root {
-      --bg: #0b111c;
-      --card: #121c2d;
-      --border: #253652;
-      --text: #e8eef7;
-      --muted: #93a4bd;
-      --accent: #f5b942;
-      --cyan: #38bdf8;
+      color-scheme: light;
+      --stone-bg: #EDEAE2;
+      --stone-stage: #E2DFD5;
+      --paper: #F8F6F0;
+      --paper-pure: #FFFFFF;
+      --ink: #0E0E10;
+      --ink-body: #2A2830;
+      --ink-muted: #5A5763;
+      --red: #FF161A;
+      --red-hover: #E01014;
+      --cube-top: #32303A;
+      --cube-side: #1E1D24;
+      --font-display: 'Dela Gothic One', sans-serif;
+      --font-body: 'Onest', sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      overflow-x: clip;
+      background-color: var(--stone-bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      min-block-size: 100dvh;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: radial-gradient(circle at 20% 0%, #17263d 0%, var(--bg) 55%);
-      color: var(--text);
-      line-height: 1.55;
-      min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
-    header {
-      max-width: 960px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 56px 24px 24px;
+
+    a, button {
+      font-family: inherit;
     }
-    .brand {
-      display: inline-block;
-      font-size: 13px;
+
+    :focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    .shell {
+      inline-size: min(1160px, 100% - 32px);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .topbar {
+      border-block-end: 3px solid var(--ink);
+      background-color: var(--paper);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 1.15rem + 1.1vw, 2.05rem);
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .wordmark .moh {
+      color: var(--red);
+    }
+
+    .nav-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(84px, 1fr));
+      gap: 10px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 108px;
+      min-block-size: 42px;
+      padding-inline: 12px;
+      background-color: var(--paper-pure);
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      color: var(--ink);
+      text-decoration: none;
       font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(245, 185, 66, 0.12);
-      border: 1px solid rgba(245, 185, 66, 0.35);
-      padding: 4px 12px;
-      border-radius: 6px;
-      margin-bottom: 16px;
+      font-size: 0.92rem;
+      text-align: center;
+      transition: transform 0.12s ease, background-color 0.12s ease;
     }
-    h1 {
-      font-size: clamp(32px, 5vw, 46px);
-      line-height: 1.12;
-      margin-bottom: 10px;
+
+    @media (max-width: 560px) {
+      .nav-links {
+        inline-size: 100%;
+        gap: 8px;
+      }
+      .nav-btn {
+        min-inline-size: 0;
+        padding-inline: 6px;
+        font-size: 0.85rem;
+      }
     }
-    .lead {
-      color: var(--muted);
-      font-size: 17px;
-      max-width: 640px;
+
+    .nav-btn:hover {
+      background-color: var(--stone-stage);
+      transform: translate(-1px, -1px);
     }
-    main {
-      max-width: 960px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 16px 24px 48px;
+
+    .nav-btn:active {
+      transform: translate(2px, 2px);
+    }
+
+    /* Hero Board */
+    .hero {
+      padding-block: clamp(28px, 4vw, 48px);
+    }
+
+    .hero-board {
+      background-color: var(--stone-stage);
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink);
+      padding: clamp(22px, 3.5vw, 38px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+      gap: clamp(24px, 3.5vw, 40px);
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-copy h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 1.2rem + 2.1vw, 2.85rem);
+      line-height: 1.08;
+      overflow-wrap: break-word;
+      min-inline-size: 0;
+    }
+
+    .hero-copy p {
+      color: var(--ink-body);
+      font-size: clamp(1rem, 0.96rem + 0.25vw, 1.14rem);
+      font-weight: 500;
+      max-inline-size: 54ch;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 50px;
+      padding-inline: 20px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      text-align: center;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--red);
+      color: var(--paper-pure);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--red-hover);
+      transform: translate(-1px, -1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--paper-pure);
+      transform: translate(-1px, -1px);
+    }
+
+    /* Interactive 2.5D Toy Figurine Stage */
+    .toy-stage {
+      background-color: var(--paper);
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .toy-button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      inline-size: min(210px, 100%);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      transition: transform 0.12s ease;
+    }
+
+    .toy-button:hover {
+      transform: translateY(-3px);
+    }
+
+    .toy-button svg {
+      inline-size: 100%;
+      block-size: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .scene-switcher {
+      inline-size: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .scene-btn {
+      min-block-size: 36px;
+      background-color: var(--paper-pure);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .scene-btn[aria-pressed="true"] {
+      background-color: var(--ink);
+      color: var(--paper-pure);
+    }
+
+    .scene-btn:hover:not([aria-pressed="true"]) {
+      background-color: var(--stone-stage);
+    }
+
+    /* Games Grid */
+    .catalog {
+      padding-block: clamp(20px, 3vw, 36px) clamp(44px, 6vw, 72px);
       flex: 1;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-top: 12px;
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-block-end: 24px;
+      padding-block-end: 12px;
+      border-block-end: 3px solid var(--ink);
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
+    }
+
+    .section-head p {
+      color: var(--ink-muted);
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+      gap: 28px;
+    }
+
+    .game-card {
+      background-color: var(--paper);
+      border: 3px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.12s ease;
+    }
+
+    .game-card:hover {
+      transform: translate(-2px, -2px);
+    }
+
+    .game-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      inline-size: 100%;
+      background-color: var(--ink);
+      border-block-end: 3px solid var(--ink);
+      overflow: clip;
+    }
+
+    .game-media img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .game-body {
       padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      flex: 1;
     }
-    .badge {
-      align-self: flex-start;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--cyan);
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-    .badge.soon {
-      color: var(--accent);
-      background: rgba(245, 185, 66, 0.1);
-      border-color: rgba(245, 185, 66, 0.3);
-    }
-    h2 { font-size: 20px; }
-    p { color: var(--muted); font-size: 14.5px; }
-    a.btn {
-      margin-top: auto;
-      display: inline-block;
-      align-self: flex-start;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      color: #0b111c;
-      background: var(--accent);
-      padding: 8px 14px;
-      border-radius: 8px;
-    }
-    a.btn:hover { filter: brightness(1.08); }
-    footer {
-      border-top: 1px solid var(--border);
-      max-width: 960px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 20px 24px 36px;
+
+    .game-title-row {
       display: flex;
       flex-wrap: wrap;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 13.5px;
+      gap: 8px;
     }
-    footer a { color: var(--cyan); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+
+    .game-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      line-height: 1.15;
+    }
+
+    .game-genre {
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .game-body p {
+      color: var(--ink-body);
+      font-size: 0.98rem;
+      font-weight: 500;
+      margin-block-end: 8px;
+    }
+
+    .game-actions {
+      margin-block-start: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .game-actions .btn-primary,
+    .game-actions .btn-secondary {
+      min-block-size: 46px;
+      font-size: 0.88rem;
+      padding-inline: 12px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-block-start: 3px solid var(--ink);
+      background-color: var(--paper);
+      padding-block: 24px 34px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--ink);
+      text-decoration: none;
+      border-block-end: 2px solid var(--ink);
+    }
+
+    .footer-links a:hover {
+      color: var(--red);
+      border-block-end-color: var(--red);
+    }
+
+    @media (max-width: 860px) {
+      .hero-board {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .toy-stage {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .toy-button {
+        inline-size: 150px;
+      }
+      .scene-switcher {
+        flex: 1 1 220px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .shell {
+        inline-size: calc(100% - 24px);
+      }
+      .game-actions {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">MohStudio</div>
-    <h1>Инди-игры для Android и браузера</h1>
-    <p class="lead">Независимая студия разработки игр (Пыхов Вячеслав). Делаем динамичные 2D-экшены, головоломки и рогалики.</p>
-  </header>
-  <main>
-    <div class="grid">
-      <article class="card">
-        <span class="badge">RuStore</span>
-        <h2>Бои роботов: Арена</h2>
-        <p>Динамичный 2D-файтинг мехов: 21 боевой робот, 22 модуля вооружения, парирование в тайминг, срыв брони, Сюжет, Лига и Выживание.</p>
-        <a class="btn" href="https://www.rustore.ru/catalog/app/com.robotarena.game" target="_blank" rel="noopener">Открыть в RuStore</a>
-      </article>
-      <article class="card">
-        <span class="badge soon">Скоро в RuStore</span>
-        <h2>Сортировка урожая</h2>
-        <p>Уютная логическая головоломка на один палец: более 100 уровней, бесконечный режим, заказы бабушки и ежедневный «Урожай дня».</p>
-      </article>
-      <article class="card">
-        <span class="badge soon">В разработке</span>
-        <h2>Маг против тьмы</h2>
-        <p>Атмосферный рогалик с эволюцией заклинаний, боссами, сюжетными кат-сценами и бесконечным режимом.</p>
-      </article>
-      <article class="card">
-        <span class="badge soon">Готово к релизу</span>
-        <h2>THREAD.EXE</h2>
-        <p>Тактическая головоломка: 108 уровней, 6 боссов, ежедневный и бесконечный режимы.</p>
-      </article>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand-link" href="/">
+        <svg viewBox="15 15 200 200" width="46" height="46" role="img" aria-label="Куб MohGames" style="display:block;flex-shrink:0">
+          <polygon points="17,37 37,17 213,17 213,193 193,213 17,213" fill="#0E0E10"/>
+          <polygon points="17,37.8 37,17 213,17 193,37.8" fill="#3A3844"/>
+          <polygon points="192.2,37 213,17 213,193 192.2,213" fill="#23222A"/>
+          <rect x="17" y="37" width="176" height="176" fill="#0E0E10"/>
+          <svg x="17" y="37" width="176" height="176" viewBox="0 0 1024 1024">
+            <rect x="128" y="256" width="320" height="320" fill="#FF161A"/>
+            <rect x="576" y="256" width="320" height="320" fill="#FF161A"/>
+            <rect x="512" y="683" width="136" height="136" fill="#FF161A"/>
+          </svg>
+        </svg>
+        <span class="wordmark"><span class="moh">MOH</span>GAMES</span>
+      </a>
+      <nav class="nav-links" aria-label="Площадки студии">
+        <a class="nav-btn" href="https://vk.ru/mohgames" target="_blank" rel="noopener">ВКонтакте</a>
+        <a class="nav-btn" href="https://www.youtube.com/@MohGamess" target="_blank" rel="noopener">YouTube</a>
+        <a class="nav-btn" href="https://www.rustore.ru/catalog/developer/nglurw" target="_blank" rel="noopener">RuStore</a>
+      </nav>
     </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell">
+        <div class="hero-board">
+          <div class="hero-copy">
+            <h1>Мобильные и браузерные инди-игры</h1>
+            <p>Независимая студия MohGames. Делаем экшены, рогалики и головоломки для ВКонтакте и Android.</p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="https://vk.ru/mohgames" target="_blank" rel="noopener">Играть во ВКонтакте</a>
+              <a class="btn-secondary" href="https://www.rustore.ru/catalog/developer/nglurw" target="_blank" rel="noopener">Скачать в RuStore</a>
+            </div>
+          </div>
+
+          <aside class="toy-stage" aria-label="Интерактивный маскот студии">
+            <button class="toy-button" id="toyTrigger" type="button" aria-label="Переключить лицо Куба" style="inline-size:min(212px,100%);">
+              <svg id="toySvg" viewBox="15 15 210 210" role="img" aria-label="3D-Куб MohGames"></svg>
+            </button>
+            <div class="scene-switcher" role="group" aria-label="Лица маскота">
+              <button class="scene-btn" type="button" data-scene="base" aria-pressed="true">База</button>
+              <button class="scene-btn" type="button" data-scene="battle" aria-pressed="false">Бой</button>
+              <button class="scene-btn" type="button" data-scene="hype" aria-pressed="false">Победа</button>
+              <button class="scene-btn" type="button" data-scene="video" aria-pressed="false">Видео</button>
+              <button class="scene-btn" type="button" data-scene="bug" aria-pressed="false">Прищур</button>
+              <button class="scene-btn" type="button" data-scene="cook" aria-pressed="false">В цеху</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" aria-labelledby="catalogHeading">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="catalogHeading">Игры студии</h2>
+          <p>Запускаются в браузере ВКонтакте или устанавливаются на Android</p>
+        </div>
+
+        <div class="games-grid">
+          <article class="game-card" data-hover-scene="battle">
+            <div class="game-media">
+              <img src="assets/robots.jpg" alt="Бои роботов: Арена - красный боевой робот с пилой" width="800" height="450">
+            </div>
+            <div class="game-body">
+              <div class="game-title-row">
+                <h3>Бои роботов: Арена</h3>
+                <span class="game-genre">2D-файтинг мехов</span>
+              </div>
+              <p>Жесткие дуэли роботов на реакции: лови удар в блок, срывай куски брони, меняй обвес от циркулярной пилы до реактивных крыльев и побеждай боссов в Сюжете, Лиге и Выживании.</p>
+              <div class="game-actions">
+                <a class="btn-primary" href="https://vk.ru/app54896837" target="_blank" rel="noopener">Играть в ВК</a>
+                <a class="btn-secondary" href="https://www.rustore.ru/catalog/app/com.robotarena.game" target="_blank" rel="noopener">RuStore</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card" data-hover-scene="hype">
+            <div class="game-media">
+              <img src="assets/harvest.jpg" alt="Сортировка урожая - банки домашнего варенья и фрукты в саду" width="800" height="450" loading="lazy">
+            </div>
+            <div class="game-body">
+              <div class="game-title-row">
+                <h3>Сортировка урожая</h3>
+                <span class="game-genre">Логическая головоломка</span>
+              </div>
+              <p>Спокойная сортировка фруктов по банкам варенья под управление одним пальцем. Закрывай заказы бабушки, проходи ежедневный урожай дня и играй в своем темпе.</p>
+              <div class="game-actions">
+                <a class="btn-primary" href="https://vk.ru/app54995475" target="_blank" rel="noopener">Играть в ВК</a>
+                <a class="btn-secondary" href="https://vk.ru/mohgames" target="_blank" rel="noopener">Сообщество</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card" data-hover-scene="battle">
+            <div class="game-media">
+              <img src="assets/mage.jpg" alt="Маг против тьмы - маг с посохом и огненным фениксом" width="800" height="450" loading="lazy">
+            </div>
+            <div class="game-body">
+              <div class="game-title-row">
+                <h3>Маг против тьмы</h3>
+                <span class="game-genre">Экшен-рогалик</span>
+              </div>
+              <p>Выживание в проклятом лесу с эволюцией заклинаний. Собирай связки стихий, открывай реликвии в гримуаре и сдерживай волны нежити и лесных боссов.</p>
+              <div class="game-actions">
+                <a class="btn-primary" href="https://vk.ru/app54995465" target="_blank" rel="noopener">Играть в ВК</a>
+                <a class="btn-secondary" href="https://vk.ru/mohgames" target="_blank" rel="noopener">Новости релиза</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card" data-hover-scene="cook">
+            <div class="game-media">
+              <img src="assets/thread.jpg" alt="THREAD.EXE - тактическое поле и векторный паук" width="800" height="450" loading="lazy">
+            </div>
+            <div class="game-body">
+              <div class="game-title-row">
+                <h3>THREAD.EXE</h3>
+                <span class="game-genre">Тактическая головоломка</span>
+              </div>
+              <p>Пошаговая тактика в векторной сетке с боссами, ежедневными испытаниями и бесконечным режимом. Релизная сборка готовится к выходу на площадках.</p>
+              <div class="game-actions">
+                <a class="btn-primary" href="https://vk.ru/mohgames" target="_blank" rel="noopener">Следить в ВК</a>
+                <a class="btn-secondary" href="https://www.youtube.com/@MohGamess" target="_blank" rel="noopener">Трейлеры</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer>
-    <span>© 2026 MohStudio · Пыхов Вячеслав · Контакты: <a href="mailto:faralerx@gmail.com">faralerx@gmail.com</a></span>
-    <span><a href="/app-ads.txt">app-ads.txt</a></span>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>2026 MohGames. Почта поддержки: <a href="mailto:faralerx@gmail.com" style="color:inherit">faralerx@gmail.com</a></span>
+      <div class="footer-links">
+        <a href="https://vk.ru/mohgames" target="_blank" rel="noopener">ВКонтакте</a>
+        <a href="https://www.youtube.com/@MohGamess" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.rustore.ru/catalog/developer/nglurw" target="_blank" rel="noopener">RuStore</a>
+        <a href="https://vk.ru/topic-244398574_69436425" target="_blank" rel="noopener">Политика конфиденциальности</a>
+        <a href="/app-ads.txt">app-ads.txt</a>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    (function () {
+      var CUBE_SHELL = '<polygon points="17,213 27,223 203,223 223,203 213,193 193,213" fill="rgba(14,14,16,0.16)"/><polygon points="17,37 37,17 213,17 213,193 193,213 17,213" fill="#0E0E10"/><polygon points="17,37.8 37,17 213,17 193,37.8" fill="#3A3844"/><polygon points="192.2,37 213,17 213,193 192.2,213" fill="#23222A"/><rect x="17" y="37" width="176" height="176" fill="#0E0E10"/>';
+      var SCENES = {
+        base: '<rect x="128" y="256" width="320" height="320" fill="#FF161A"/><rect x="576" y="256" width="320" height="320" fill="#FF161A"/><rect x="512" y="683" width="136" height="136" fill="#FF161A"/>',
+        battle: '<rect x="128" y="256" width="192" height="320" fill="#FF161A"/><rect x="320" y="344" width="128" height="232" fill="#FF161A"/><rect x="576" y="344" width="128" height="232" fill="#FF161A"/><rect x="704" y="256" width="192" height="320" fill="#FF161A"/><rect x="392" y="700" width="240" height="88" fill="#FF161A"/>',
+        hype: '<rect x="192" y="272" width="192" height="104" fill="#FF161A"/><rect x="128" y="352" width="96" height="128" fill="#FF161A"/><rect x="352" y="352" width="96" height="128" fill="#FF161A"/><rect x="640" y="272" width="192" height="104" fill="#FF161A"/><rect x="576" y="352" width="96" height="128" fill="#FF161A"/><rect x="800" y="352" width="96" height="128" fill="#FF161A"/><rect x="416" y="652" width="208" height="168" fill="#FF161A"/>',
+        bug: '<rect x="128" y="376" width="320" height="104" fill="#FF161A"/><rect x="576" y="256" width="320" height="320" fill="#FF161A"/><rect x="520" y="696" width="136" height="104" fill="#FF161A"/>',
+        cook: '<rect x="128" y="368" width="320" height="104" fill="#FF161A"/><rect x="576" y="368" width="320" height="104" fill="#FF161A"/><rect x="512" y="696" width="128" height="104" fill="#FF161A"/>',
+        video: '<rect x="128" y="256" width="320" height="320" fill="#FF161A"/><rect x="576" y="256" width="320" height="320" fill="#FF161A"/><polygon points="444,636 444,836 620,736" fill="#FF161A"/>'
+      };
+      var keys = ['base', 'battle', 'hype', 'video', 'bug', 'cook'];
+      var current = 'base';
+      var svgEl = document.getElementById('toySvg');
+      var btns = document.querySelectorAll('.scene-btn');
+      var trigger = document.getElementById('toyTrigger');
+
+      function setScene(k) {
+        if (!SCENES[k] || !svgEl) return;
+        current = k;
+        svgEl.innerHTML = CUBE_SHELL + '<svg x="17" y="37" width="176" height="176" viewBox="0 0 1024 1024">' + SCENES[k] + '</svg>';
+        btns.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-scene') === k ? 'true' : 'false');
+        });
+      }
+
+      setScene('base');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () { setScene(b.getAttribute('data-scene')); });
+      });
+      if (trigger) {
+        trigger.addEventListener('click', function () {
+          setScene(keys[(keys.indexOf(current) + 1) % keys.length]);
+        });
+      }
+      document.querySelectorAll('.game-card[data-hover-scene]').forEach(function (card) {
+        card.addEventListener('mouseenter', function () {
+          setScene(card.getAttribute('data-hover-scene'));
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
